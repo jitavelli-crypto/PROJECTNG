@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>NG-Project - Login Mercado Libre</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 640px; margin: 60px auto; padding: 0 20px; color: #222; }
+  h1 { font-size: 20px; }
+  .code-box { font-family: monospace; font-size: 16px; background: #f2f2f2; border: 1px solid #ccc;
+              border-radius: 6px; padding: 16px; word-break: break-all; user-select: all; margin: 16px 0; }
+  .error { color: #b00020; }
+  .hint { color: #555; font-size: 14px; }
+</style>
+</head>
+<body>
+  <h1>NG-Project — autorización de Mercado Libre</h1>
+  <div id="resultado">Procesando...</div>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const code = params.get('code');
+    const error = params.get('error');
+    const errorDesc = params.get('error_description');
+    const div = document.getElementById('resultado');
+
+    if (code) {
+      div.innerHTML =
+        '<p>Login exitoso. Copiá este código y pegalo en el chat con Claude:</p>' +
+        '<div class="code-box">' + code + '</div>' +
+        '<p class="hint">El texto ya queda seleccionado — con Ctrl+C lo copiás directo.</p>';
+      const box = document.querySelector('.code-box');
+      const range = document.createRange();
+      range.selectNodeContents(box);
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+    } else if (error) {
+      div.innerHTML =
+        '<p class="error">Mercado Libre devolvió un error: ' + error + '</p>' +
+        '<p>' + (errorDesc || '') + '</p>' +
+        '<p class="hint">Avisale a Claude de este error para revisar la configuración.</p>';
+    } else {
+      div.innerHTML = '<p class="error">No se encontró ni código ni error en la URL. Avisale a Claude.</p>';
+    }
+  </script>
+</body>
+</html>
